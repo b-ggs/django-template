@@ -53,7 +53,11 @@ bump-deps:
 		npx --yes npm-check-updates -u --target semver; \
 		npm install; \
 		pre-commit autoupdate; \
-		pre-commit run --all-files || pre-commit run --all-files'
+		pre-commit run --all-files || pre-commit run --all-files; \
+		echo; echo "== Python upgrades held back by version caps =="; \
+		uv tree --outdated --depth 1 | grep latest || echo "none"; \
+		echo; echo "== npm upgrades held back by version caps =="; \
+		npx --yes npm-check-updates --target latest'
 
 # BEGIN: remove-after-make-rename
 rename:
