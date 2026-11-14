@@ -25,7 +25,7 @@ repos:
         exclude: package.lock.json
 
   - repo: https://github.com/djlint/djLint
-    rev: v1.50.0
+    rev: v1.50.1
     hooks:
       - id: djlint-reformat-django
       - id: djlint-django
