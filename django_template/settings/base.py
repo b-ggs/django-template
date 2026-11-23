@@ -1,3 +1,4 @@
+import logging
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -390,6 +391,7 @@ SHELL_PLUS = "ipython"
 if sentry_dsn := os.getenv("SENTRY_DSN"):
     import sentry_sdk
     from sentry_sdk.integrations.django import DjangoIntegration
+    from sentry_sdk.integrations.logging import LoggingIntegration
     from sentry_sdk.utils import get_default_release
 
     SENTRY_ENVIRONMENT = DJANGO_ENV
@@ -405,7 +407,11 @@ if sentry_dsn := os.getenv("SENTRY_DSN"):
 
     sentry_init_args = {
         "dsn": sentry_dsn,
-        "integrations": [DjangoIntegration()],
+        "integrations": [
+            DjangoIntegration(),
+            # Explicitly report logger.error and logger.exception as events
+            LoggingIntegration(event_level=logging.ERROR),
+        ],
         "environment": SENTRY_ENVIRONMENT,
         "release": get_release_version(),
         "traces_sample_rate": 0.01,
