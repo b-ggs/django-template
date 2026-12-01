@@ -18,7 +18,7 @@ dependencies = [
   "gunicorn>=27.0.1,<28",
   "ipython>=9.19.1,<10",
   "psycopg>=3.3.9,<4",
-  "sentry-sdk>=3.0.0,<4",
+  "sentry-sdk>=3.0.1,<4",
   "whitenoise>=6.12.0,<7",
 ]
 
