@@ -32,6 +32,7 @@ sh:
 	@echo "  - \`djtestkeepdb\` - \`python3 manage.py test --settings=django_template.settings.test -v=2 --keepdb\`"
 	@echo "  - \`celeryworker\` - start the Celery worker"
 	@echo "  - \`celerybeat\` - start Celery Beat"
+	@echo "  - \`celerydev\` - start the Celery worker with embedded Beat"
 	@echo "  - \`tailwindbuild\` - build Tailwind CSS"
 	@echo "  - \`tailwindwatch\` - watch and rebuild Tailwind CSS"
 	@echo ""

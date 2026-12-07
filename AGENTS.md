@@ -6,6 +6,13 @@
 - `make build`, `make start`, `make stop`, and `make sh` manage the stack. `web` is the only application container and stays idle until commands are run through a shell; Postgres, Redis, and MailDev are separate infrastructure services.
 - Several checkouts (e.g. git worktrees for parallel agents) can run their stacks at once. `.env` is untracked, so a new worktree needs its own: copy `.env.example`, then set a unique `COMPOSE_PROJECT_NAME` (e.g. the repository name plus the worktree name) and `WEB_PORT`, `POSTGRES_PORT` and `MAILDEV_PORT` values that no other checkout's `.env` uses and nothing is listening on. The project name keeps containers, volumes and the database apart; the ports keep host bindings apart. Do not edit `compose.yml` to resolve a collision. Reach the app on the checkout's `WEB_PORT`, not `localhost:8000`.
 - Each stack costs disk: its own image plus database and `node_modules` volumes. When finished with a worktree, use judgment about cleanup: stop its containers, and if disk is getting tight (check `docker system df` and free space on the host) or the worktree is being removed, free its volumes and image with `docker compose down -v --rmi local`. Keep in mind other agents may be building stacks at the same time.
+- To bring the app up fully, after `make start` run these in `web`. The last three never exit: run each as its own background process whose output you can read, not in the foreground, and stop them when done.
+  - Migrations: `docker compose exec web python3 manage.py migrate`
+  - Dev server: `docker compose exec web python3 manage.py runserver_plus 0:8000 --nopin --nostatic`
+  - Celery worker with embedded Beat: `docker compose exec web celery -A django_template worker -B --loglevel=info`
+  - Tailwind watcher: `docker compose exec web npm run tailwind:watch`. `static_built/` is gitignored, so pages are unstyled until this (or `npm run tailwind:build`) has run.
+
+  The `make sh` banner lists aliases for these (`dj`, `djrun`, `celerydev`, `tailwindwatch`), but they are only defined in interactive bash shells, so use the full commands with `docker compose exec`. Sent mail is viewable in MailDev at the checkout's `MAILDEV_PORT`.
 - Python dependencies are locked with `uv.lock` (Python 3.14); Node dependencies are locked with `package-lock.json` (Node 24). Do not hand-edit lockfiles.
 - `manage.py` defaults to production-like `django_template.settings.base`. Local Compose gets `django_template.settings.dev` from `.env`; tests must explicitly use `django_template.settings.test`.
 
