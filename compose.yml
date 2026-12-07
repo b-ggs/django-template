@@ -3,7 +3,7 @@ services:
     build: .
     command: sleep infinity
     ports:
-      - "8000:8000"
+      - "${WEB_PORT:-8000}:8000"
     env_file: .env
     volumes:
       - ./:/app/
@@ -22,7 +22,7 @@ services:
     # https://devcenter.heroku.com/articles/heroku-postgres-version-support
     image: postgres:17-trixie
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     environment:
       POSTGRES_DB: postgres_db
       POSTGRES_USER: postgres_user
@@ -45,7 +45,7 @@ services:
   maildev:
     image: maildev/maildev
     ports:
-      - "1080:1080"
+      - "${MAILDEV_PORT:-1080}:1080"
 
 volumes:
   node-modules-data:
