@@ -24,6 +24,7 @@ urlpatterns = [
     path("", include(home_urls)),
     path("api/", include(api_urlpatterns)),
     path("django-admin/", admin.site.urls),
+    path("django-rq/", include("django_rq.urls")),
     path("health/", views.health),
 ]
 

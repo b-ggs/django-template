@@ -3,5 +3,5 @@
 # https://dokku.com/docs/deployment/builders/dockerfiles/#procfiles-and-multiple-processes
 release: python3 manage.py migrate
 web: docker-start gunicorn
-celery: docker-start celery
-celery-beat: docker-start celery-beat
+rq-worker: docker-start rq-worker
+rq-cron: docker-start rq-cron

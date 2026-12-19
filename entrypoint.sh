@@ -9,10 +9,10 @@ if [[ $1 == "docker-start" ]]; then
     exec python3 manage.py runserver_plus "0:8000" --nopin --nostatic
   elif [[ $1 == "gunicorn" ]]; then
     exec gunicorn django_template.wsgi:application
-  elif [[ $1 == "celery" ]]; then
-    exec celery -A django_template worker --loglevel=info
-  elif [[ $1 == "celery-beat" ]]; then
-    exec celery -A django_template beat --loglevel=info
+  elif [[ $1 == "rq-worker" ]]; then
+    exec python3 manage.py rqworker --with-scheduler
+  elif [[ $1 == "rq-cron" ]]; then
+    exec python3 manage.py rqcron django_template.cron
   fi
 fi
 

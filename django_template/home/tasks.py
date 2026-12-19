@@ -1,10 +1,10 @@
 import logging
 
-from django_template.celery import app
+from django_rq import job
 
 logger = logging.getLogger(__name__)
 
 
-@app.task
+@job
 def hello_world():
     logger.info("Hello, world!")

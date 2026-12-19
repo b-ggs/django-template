@@ -4,7 +4,6 @@ from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
-from celery.schedules import crontab
 from django.utils.translation import gettext_lazy as _
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -40,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Third-party apps
     "django_extensions",
+    "django_rq",
     "rest_framework",
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
@@ -347,9 +347,17 @@ DRF_STANDARDIZED_ERRORS = {
 }
 
 
-# Celery and Celery Beat
-# https://docs.celeryq.dev/en/stable/index.html
-# https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html
+# RQ
+# https://python-rq.org/docs/
+# https://github.com/rq/django-rq
+#
+# Cron jobs are defined in `django_template/cron.py`.
+
+RQ_QUEUES = {
+    "default": {
+        "URL": "redis://localhost:6379/0",
+    },
+}
 
 if redis_url := os.getenv("REDIS_URL"):
     # Heroku Key-Value Store uses self-signed certificates
@@ -357,20 +365,7 @@ if redis_url := os.getenv("REDIS_URL"):
     if os.getenv("REDIS_URL_SSL_CERT_REQS_NONE"):
         redis_url += "?ssl_cert_reqs=none"
 
-    CELERY_BROKER_URL = redis_url
-
-CELERY_BEAT_SCHEDULE = {
-    "hello_world_every_10_minutes": {
-        "task": "django_template.home.tasks.hello_world",
-        "schedule": 60 * 10,
-    },
-    "hello_world_every_00": {
-        "task": "django_template.home.tasks.hello_world",
-        "schedule": crontab(minute="0", hour="*"),
-    },
-}
-
-CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+    RQ_QUEUES["default"]["URL"] = redis_url
 
 
 # django-extensions
