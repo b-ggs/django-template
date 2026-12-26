@@ -58,7 +58,7 @@ and the RQ job queue. Without it, the RQ processes try to connect to
 # On your Dokku host:
 dokku redis:create django-template-redis \
   --image redis \
-  --image-version 8
+  --image-version 8.2
 dokku redis:link django-template-redis django-template
 ```
 

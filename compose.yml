@@ -38,7 +38,7 @@ services:
   redis:
     # Make sure Redis version is in sync with CI configs. Heroku runs Valkey instead of Redis:
     # https://devcenter.heroku.com/articles/heroku-redis#version-support-and-legacy-infrastructure
-    image: redis:8
+    image: redis:8.2
     volumes:
       - redis-data:/data/
 
