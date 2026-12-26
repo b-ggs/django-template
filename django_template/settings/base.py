@@ -211,6 +211,9 @@ STATICFILES_FINDERS_IGNORE = [
 # https://warehouse.python.org/project/whitenoise/
 
 STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },

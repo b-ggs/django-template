@@ -21,7 +21,7 @@
 
 - Full tests with running containers: `make test`; reuse the test database with `make test-keepdb`.
 - Focus one Django test by dotted path: `docker compose exec web python3 manage.py test --settings=django_template.settings.test -v=2 path.to.TestCase.test_name`.
-- CI installs with `uv sync`, then runs:
+- CI installs with `uv sync --locked`, then runs:
   - `uv run pre-commit run --show-diff-on-failure --color=always --all-files`
   - `uv run python3 manage.py makemigrations --check --noinput`
   - `uv run python3 manage.py collectstatic --noinput`

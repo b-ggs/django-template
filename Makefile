@@ -88,10 +88,10 @@ rename:
 	mv django_template $(PROJECT_NAME)
 
 	@# Replace all instances of django_template with PROJECT_NAME
-	grep -rl django_template . | xargs perl -i -pe "s/django_template/$(PROJECT_NAME)/g"
+	grep -rl --exclude-dir=.git django_template . | xargs perl -i -pe "s/django_template/$(PROJECT_NAME)/g"
 
 	@# Replace all instances of django-template with PROJECT_NAME_KEBAB
-	grep -rl django-template . | xargs perl -i -pe "s/django-template/$(PROJECT_NAME_KEBAB)/g"
+	grep -rl --exclude-dir=.git django-template . | xargs perl -i -pe "s/django-template/$(PROJECT_NAME_KEBAB)/g"
 
 	@# Remove template-only setup instructions and this target
 	perl -0pi -e 's/^<!-- BEGIN: remove-after-make-rename -->\n.*?^<!-- END: remove-after-make-rename -->\n?//ms' README.md AGENTS.md

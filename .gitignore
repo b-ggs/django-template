@@ -3,6 +3,6 @@ __pycache__
 **.dump
 
 django_template/static_built
-django_template/staticfiles_collected
+static_collected
 
 node_modules
