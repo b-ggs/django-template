@@ -5,7 +5,7 @@ description = ""
 requires-python = ">=3.14"
 authors = [{ name = "boggs", email = "hello@boggs.xyz" }]
 dependencies = [
-  "dj-database-url>=3.1.2,<4",
+  "dj-database-url>=3.2.0,<4",
   "django>=5.2.20,<6",
   "django-extensions>=4.1,<5",
   "django-rq>=4.3.0,<5",
@@ -17,9 +17,9 @@ dependencies = [
   "factory-boy>=3.3.3,<4",
   "gunicorn>=27.0.1,<28",
   "ipython>=9.19.1,<10",
-  "psycopg>=3.3.9,<4",
+  "psycopg>=3.3.11,<4",
   "rq>=3.1.0,<4",
-  "sentry-sdk>=3.0.2,<4",
+  "sentry-sdk>=3.1.0,<4",
   "whitenoise>=6.12.0,<7",
 ]
 
@@ -29,11 +29,11 @@ dev = [
   "django-browser-reload>=1.21.0,<2",
   "django-types>=0.25.0,<1",
   "djangorestframework-types>=0.9.0,<1",
-  "djlint>=1.54.5,<2",
+  "djlint>=1.54.16,<2",
   "dslr>=0.6.0,<1",
   "pre-commit>=4.7.0,<5",
   "pyright>=1.1.414,<2",
-  "ruff>=0.17.6,<1",
+  "ruff>=0.17.8,<1",
   "uv-bump>=0.6.0,<1",
   "watchdog>=7.1.1,<8",
   "werkzeug>=3.1.9,<4",
