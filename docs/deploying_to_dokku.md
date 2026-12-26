@@ -43,7 +43,7 @@ the service sets the app's `DATABASE_URL`:
 # On your Dokku host:
 dokku postgres:create django-template-postgres \
   --image postgres \
-  --image-version 17-trixie
+  --image-version 18-trixie
 dokku postgres:link django-template-postgres django-template
 ```
 
@@ -58,7 +58,7 @@ and the RQ job queue. Without it, the RQ processes try to connect to
 # On your Dokku host:
 dokku redis:create django-template-redis \
   --image redis \
-  --image-version 7.2
+  --image-version 8
 dokku redis:link django-template-redis django-template
 ```
 

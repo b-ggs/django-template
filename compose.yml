@@ -20,7 +20,7 @@ services:
   postgres:
     # Make sure Postgres version is in sync with CI configs and is available on Heroku
     # https://devcenter.heroku.com/articles/heroku-postgres-version-support
-    image: postgres:17-trixie
+    image: postgres:18-trixie
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     environment:
@@ -28,7 +28,7 @@ services:
       POSTGRES_USER: postgres_user
       POSTGRES_PASSWORD: postgres_password
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres_user", "-d", "postgres_db"]
       interval: 5s
@@ -36,9 +36,9 @@ services:
       retries: 10
 
   redis:
-    # Make sure Redis version is in sync with CI configs and is available on Heroku
+    # Make sure Redis version is in sync with CI configs. Heroku runs Valkey instead of Redis:
     # https://devcenter.heroku.com/articles/heroku-redis#version-support-and-legacy-infrastructure
-    image: redis:7.2
+    image: redis:8
     volumes:
       - redis-data:/data/
 

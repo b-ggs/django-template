@@ -157,7 +157,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
   && cat /tmp/postgresql-pgp-public-key.asc | gpg --dearmor | tee /etc/apt/trusted.gpg.d/apt.postgresql.org.gpg >/dev/null \
   && bash /tmp/nodesource-setup.sh \
   # The NodeSource setup script already runs apt-get update
-  && apt-get install -y git nodejs postgresql-client-17 gettext
+  && apt-get install -y git nodejs postgresql-client-18 gettext
 
 # Switch back to unprivileged user
 USER django_template
